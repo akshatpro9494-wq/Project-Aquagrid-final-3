@@ -130,6 +130,7 @@ export function ChatDrawer() {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
+        signal: AbortSignal.timeout(35000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: trimmed,

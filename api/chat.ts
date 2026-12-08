@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -74,11 +75,8 @@ const MAX_PAYLOAD_BYTES = 12 * 1024;
 const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_TURNS = 8;
 const MAX_TURN_CHARS = 800;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 15;
 const GROUNDING_TTL_MS = 5 * 60_000;
 
-const ipBuckets = new Map<string, number[]>();
 let cachedGrounding: CachedGrounding | null = null;
 
 function isPrivateOrBlockedHost(hostname: string): boolean {
@@ -139,39 +137,25 @@ export function normalizeAnthropicMessagesUrl(rawBase: string | undefined): stri
   return parsed.toString();
 }
 
-function getClientIp(req: ApiRequest): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
-    return forwarded.split(',')[0].trim().slice(0, 64);
-  }
-  if (Array.isArray(forwarded) && forwarded[0]) {
-    return forwarded[0].split(',')[0].trim().slice(0, 64);
-  }
-  const realIp = req.headers['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim().length > 0) {
-    return realIp.trim().slice(0, 64);
-  }
-  return req.socket?.remoteAddress?.slice(0, 64) || 'unknown';
-}
+const rateScript = "local a=redis.call('INCR',KEYS[1]); if a==1 then redis.call('EXPIRE',KEYS[1],60) end; if a>6 then return 0 end; local b=redis.call('INCR',KEYS[2]); if b==1 then redis.call('EXPIRE',KEYS[2],86400) end; if b>40 then return 0 end; return 1";
 
-function checkRateLimit(ip: string, nowMs: number): boolean {
-  // Periodic eviction of stale buckets to avoid unbounded memory growth.
-  if (ipBuckets.size > 500) {
-    for (const [key, stamps] of ipBuckets.entries()) {
-      const fresh = stamps.filter((t) => nowMs - t < RATE_LIMIT_WINDOW_MS);
-      if (fresh.length === 0) ipBuckets.delete(key);
-      else ipBuckets.set(key, fresh);
-    }
-  }
-  const existing = ipBuckets.get(ip) ?? [];
-  const recent = existing.filter((t) => nowMs - t < RATE_LIMIT_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
-    ipBuckets.set(ip, recent);
-    return false;
-  }
-  recent.push(nowMs);
-  ipBuckets.set(ip, recent);
-  return true;
+async function allow(req: ApiRequest): Promise<boolean> {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) throw new Error('Rate limiter unavailable');
+  const ip = String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || 'unknown').split(',')[0].trim();
+  const hash = createHash('sha256').update(ip).digest('hex').slice(0, 24);
+  const now = Date.now();
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(['EVAL', rateScript, '2', 'aquagrid:chat:v1:minute:' + Math.floor(now / 60000) + ':' + hash, 'aquagrid:chat:v1:day:' + Math.floor(now / 86400000)]),
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!response.ok) throw new Error('Rate limiter unavailable');
+  const data = await response.json();
+  if (data.error || typeof data.result !== 'number') throw new Error('Rate limiter unavailable');
+  return data.result === 1;
 }
 
 async function loadGroundingFromDisk(nowMs: number): Promise<CachedGrounding | null> {
@@ -202,7 +186,6 @@ async function loadGroundingFromDisk(nowMs: number): Promise<CachedGrounding | n
 function buildSystemPrompt(
   language: 'en' | 'hi',
   grounding: CachedGrounding | null,
-  clientContextSummary: string | null,
 ): string {
   const langInstruction =
     language === 'hi'
@@ -246,7 +229,7 @@ function buildSystemPrompt(
           sources: inc.sources.map((s) => ({ name: s.name, publishedAt: s.publishedAt })),
         })),
       })
-    : clientContextSummary || 'No dataset snapshot available.';
+    : 'No server dataset snapshot available.';
 
   return [
     'You are the grounded civic water-disruption helper for AquaGrid (Jabalpur, India).',
@@ -346,15 +329,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   }
 
   const nowMs = Date.now();
-  const clientIp = getClientIp(req);
-  if (!checkRateLimit(clientIp, nowMs)) {
-    res.status(429).json({
-      error: 'Too many requests. Please wait a minute before asking again.',
-      retryAfterSeconds: 60,
-    });
-    return;
-  }
-
   let parsedBody: Record<string, unknown>;
   try {
     const rawStr = typeof req.body === 'string' ? req.body : JSON.stringify(req.body ?? {});
@@ -405,14 +379,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   }
   const messagesPayload: IncomingHistoryTurn[] = [...history, { role: 'user', content: message }];
 
-  const clientContextSummary =
-    typeof parsedBody.contextSummary === 'string'
-      ? parsedBody.contextSummary.slice(0, 3000)
-      : null;
+  try {
+    if (!(await allow(req))) {
+      res.setHeader('Retry-After', '60');
+      res.status(429).json({ fallback: true, reason: 'RATE_LIMIT', error: 'AI request limit reached. Local help is available.' });
+      return;
+    }
+  } catch {
+    res.status(503).json({ fallback: true, reason: 'RATE_LIMIT_UNAVAILABLE' });
+    return;
+  }
 
   const grounding = await loadGroundingFromDisk(nowMs);
+  if (!grounding) {
+    res.status(503).json({ fallback: true, reason: 'GROUNDING_UNAVAILABLE' });
+    return;
+  }
   const model = process.env.CLAUDE_MODEL?.trim() || DEFAULT_CLAUDE_MODEL;
-  const systemPrompt = buildSystemPrompt(language, grounding, clientContextSummary);
+  const systemPrompt = buildSystemPrompt(language, grounding);
 
   try {
     const upstream = await fetch(endpoint, {
@@ -425,10 +409,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       body: JSON.stringify({
         model,
         max_tokens: 600,
-        temperature: 0.2,
         system: systemPrompt,
         messages: messagesPayload,
       }),
+      redirect: 'error',
       signal: AbortSignal.timeout(25_000),
     });
 

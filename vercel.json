@@ -25,5 +25,13 @@
       "source": "/((?!api/|data/|assets/|sw\\.js).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/chat.ts": {
+      "includeFiles": "public/data/*.json",
+      "maxDuration": 40
+    }
+  },
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist"
 }
