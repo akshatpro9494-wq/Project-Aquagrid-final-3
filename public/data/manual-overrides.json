@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "notes": "Human-editable overrides applied by scripts/refresh-data.mjs. Never delete verified historical baseline incidents.",
+  "pinnedIncidents": [],
+  "restoredOverrides": {},
+  "suppressedIds": [],
+  "suppressedUrls": []
+}

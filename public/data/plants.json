@@ -1,0 +1,57 @@
+[
+  {
+    "id": "lalpur-01",
+    "name": {
+      "en": "Lalpur-01",
+      "hi": "लालपुर-01"
+    },
+    "capacityMld": 42,
+    "lat": 23.120616,
+    "lng": 79.792958,
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "lalpur-02",
+    "name": {
+      "en": "Lalpur-02",
+      "hi": "लालपुर-02"
+    },
+    "capacityMld": 55,
+    "lat": null,
+    "lng": null,
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "ramnagra",
+    "name": {
+      "en": "Ramnagra",
+      "hi": "रमनगरा"
+    },
+    "capacityMld": 120,
+    "lat": null,
+    "lng": null,
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "ranjhi",
+    "name": {
+      "en": "Ranjhi",
+      "hi": "रांझी"
+    },
+    "capacityMld": 54,
+    "lat": 23.154451,
+    "lng": 80.000609,
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "bhongadwar",
+    "name": {
+      "en": "Bhongadwar",
+      "hi": "भोंगाद्वार"
+    },
+    "capacityMld": 27,
+    "lat": null,
+    "lng": null,
+    "provenance": "VERIFIED_PUBLIC"
+  }
+]

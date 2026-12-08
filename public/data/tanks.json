@@ -1,0 +1,340 @@
+[
+  {
+    "id": "birla-dharamshala",
+    "name": {
+      "en": "Birla Dharamshala",
+      "hi": "बिड़ला धर्मशाला"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "medical",
+    "name": {
+      "en": "Medical",
+      "hi": "मेडिकल"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.5,
+    "lat": 23.150176,
+    "lng": 79.881305,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "tripuri",
+    "name": {
+      "en": "Tripuri",
+      "hi": "त्रिपुरी"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "gulaua",
+    "name": {
+      "en": "Gulaua",
+      "hi": "गुलौआ"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "wright-town",
+    "name": {
+      "en": "Wright Town",
+      "hi": "राइट टाउन"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 3,
+    "lat": 23.163649,
+    "lng": 79.925051,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "rameshwaram",
+    "name": {
+      "en": "Rameshwaram",
+      "hi": "रामेश्वरम"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.8,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "manmohan-nagar",
+    "name": {
+      "en": "Manmohan Nagar",
+      "hi": "मनमोहन नगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "lakshmipur",
+    "name": {
+      "en": "Lakshmipur",
+      "hi": "लक्ष्मीपुर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.8,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "kotwali",
+    "name": {
+      "en": "Kotwali",
+      "hi": "कोतवाली"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.4,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "motinala",
+    "name": {
+      "en": "Motinala",
+      "hi": "मोतीनाला"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "anand-nagar",
+    "name": {
+      "en": "Anand Nagar",
+      "hi": "आनंद नगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.2,
+    "lat": 23.183217,
+    "lng": 79.920595,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "lema-garden",
+    "name": {
+      "en": "Lema Garden",
+      "hi": "लेमा गार्डन"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.6,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "sarvodaya-nagar",
+    "name": {
+      "en": "Sarvodaya Nagar",
+      "hi": "सर्वोदय नगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "mother-teresa",
+    "name": {
+      "en": "Mother Teresa",
+      "hi": "मदर टेरेसा"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.8,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "bedi-nagar",
+    "name": {
+      "en": "Bedi Nagar",
+      "hi": "बेदी नगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "milk-scheme",
+    "name": {
+      "en": "Milk Scheme",
+      "hi": "मिल्क स्कीम"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.8,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "kilkari-garden",
+    "name": {
+      "en": "Kilkari Garden",
+      "hi": "किलकारी गार्डन"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "new-shobhapur",
+    "name": {
+      "en": "New Shobhapur",
+      "hi": "न्यू शोभापुर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "rajiv-nagar",
+    "name": {
+      "en": "Rajiv Nagar",
+      "hi": "राजीव नगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "kungwa",
+    "name": {
+      "en": "Kungwa",
+      "hi": "कुंगवा"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.5,
+    "lat": null,
+    "lng": null,
+    "coordAccuracy": "unknown",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "khairi",
+    "name": {
+      "en": "Khairi",
+      "hi": "खैरी"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.6,
+    "lat": 23.144593,
+    "lng": 79.775305,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "suhagi",
+    "name": {
+      "en": "Suhagi",
+      "hi": "सुहागी"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2.4,
+    "lat": 23.221817,
+    "lng": 79.958828,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "amkhera",
+    "name": {
+      "en": "Amkhera",
+      "hi": "अमखेरा"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 2,
+    "lat": 23.255966,
+    "lng": 79.598695,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "shivnagar",
+    "name": {
+      "en": "Shivnagar",
+      "hi": "शिवनगर"
+    },
+    "plantId": "ramnagra",
+    "syntheticCapacityMl": 1.9,
+    "lat": 23.148505,
+    "lng": 79.903958,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "chaupati",
+    "name": {
+      "en": "Chaupati",
+      "hi": "चौपाटी"
+    },
+    "plantId": null,
+    "syntheticCapacityMl": 1.5,
+    "lat": 23.166778,
+    "lng": 79.934849,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "katanga",
+    "name": {
+      "en": "Katanga",
+      "hi": "कटंगा"
+    },
+    "plantId": null,
+    "syntheticCapacityMl": 1.8,
+    "lat": 23.147043,
+    "lng": 79.93679,
+    "coordAccuracy": "approximate",
+    "provenance": "SYNTHETIC"
+  }
+]

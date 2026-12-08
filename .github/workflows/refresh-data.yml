@@ -1,0 +1,44 @@
+name: Refresh Jabalpur Water Disruption Data
+
+on:
+  schedule:
+    # 06:00 IST daily (00:30 UTC)
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch and validate public feeds
+        run: node scripts/refresh-data.mjs
+
+      - name: Verify dataset & engine tests
+        run: npm test
+
+      - name: Commit updated datasets if changed
+        run: |
+          if git diff --quiet -- public/data/; then
+            echo "No validated changes in public/data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/incidents.json public/data/meta.json
+          git commit -m "chore(data): daily Jabalpur incident refresh [skip ci]"
+          git push

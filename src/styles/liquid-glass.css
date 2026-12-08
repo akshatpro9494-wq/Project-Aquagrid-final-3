@@ -1,0 +1,318 @@
+/*
+ * AquaGrid Full Active Liquid Glass Engine (Apple VisionOS-inspired)
+ * - Calibrated multi-layer frosted glass with inner contrast scrim (>= 4.5:1 legibility)
+ * - Pointer-reactive specular caustic (--gx / --gy / --g-opacity)
+ * - Iridescent/silver 1px directional rim highlight nearest the pointer
+ * - Subtle top/bottom internal bevel reflection
+ * - Optional 3D perspective micro-tilt (--tilt-x / --tilt-y, capped at +/-2.5deg)
+ * - Tactile liquid-compression press (scale 0.975) + radial click ripple
+ */
+
+:root {
+  --lg-blur: 28px;
+  --lg-saturate: 210%;
+  --lg-brightness: 1.04;
+  --lg-surface-fill: rgba(248, 250, 254, 0.72);
+  --lg-surface-fill-strong: rgba(255, 255, 255, 0.86);
+  --lg-border-color: rgba(255, 255, 255, 0.78);
+  --lg-border-hairline: rgba(15, 23, 42, 0.09);
+  --lg-bevel-top: rgba(255, 255, 255, 0.95);
+  --lg-bevel-bottom: rgba(0, 113, 227, 0.12);
+  --lg-specular: rgba(255, 255, 255, 0.72);
+  --lg-specular-tint: rgba(0, 113, 227, 0.14);
+  --lg-prism-a: rgba(255, 255, 255, 0.98);
+  --lg-prism-b: rgba(0, 113, 227, 0.36);
+  --lg-prism-c: rgba(125, 211, 252, 0.32);
+  --lg-ripple: rgba(0, 113, 227, 0.22);
+  --lg-shadow:
+    0 18px 42px -18px rgba(10, 35, 70, 0.16),
+    0 4px 12px -4px rgba(10, 35, 70, 0.06);
+}
+
+[data-theme="dark"] {
+  --lg-blur: 32px;
+  --lg-saturate: 220%;
+  --lg-brightness: 0.96;
+  --lg-surface-fill: rgba(20, 24, 33, 0.72);
+  --lg-surface-fill-strong: rgba(24, 28, 38, 0.88);
+  --lg-border-color: rgba(255, 255, 255, 0.19);
+  --lg-border-hairline: rgba(255, 255, 255, 0.07);
+  --lg-bevel-top: rgba(255, 255, 255, 0.22);
+  --lg-bevel-bottom: rgba(41, 151, 255, 0.18);
+  --lg-specular: rgba(210, 234, 255, 0.17);
+  --lg-specular-tint: rgba(41, 151, 255, 0.16);
+  --lg-prism-a: rgba(235, 246, 255, 0.78);
+  --lg-prism-b: rgba(41, 151, 255, 0.56);
+  --lg-prism-c: rgba(125, 211, 252, 0.44);
+  --lg-ripple: rgba(125, 211, 252, 0.26);
+  --lg-shadow:
+    0 22px 52px -16px rgba(0, 0, 0, 0.78),
+    0 4px 14px -4px rgba(0, 0, 0, 0.52);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --lg-blur: 32px;
+    --lg-saturate: 220%;
+    --lg-brightness: 0.96;
+    --lg-surface-fill: rgba(20, 24, 33, 0.72);
+    --lg-surface-fill-strong: rgba(24, 28, 38, 0.88);
+    --lg-border-color: rgba(255, 255, 255, 0.19);
+    --lg-border-hairline: rgba(255, 255, 255, 0.07);
+    --lg-bevel-top: rgba(255, 255, 255, 0.22);
+    --lg-bevel-bottom: rgba(41, 151, 255, 0.18);
+    --lg-specular: rgba(210, 234, 255, 0.17);
+    --lg-specular-tint: rgba(41, 151, 255, 0.16);
+    --lg-prism-a: rgba(235, 246, 255, 0.78);
+    --lg-prism-b: rgba(41, 151, 255, 0.56);
+    --lg-prism-c: rgba(125, 211, 252, 0.44);
+    --lg-ripple: rgba(125, 211, 252, 0.26);
+    --lg-shadow:
+      0 22px 52px -16px rgba(0, 0, 0, 0.78),
+      0 4px 14px -4px rgba(0, 0, 0, 0.52);
+  }
+}
+
+/* Core Active Liquid Glass surface (explicit .liquid-glass + auto-upgraded card containers) */
+.liquid-glass,
+.aq-glass-surface,
+main :where(section, article, div, aside, form).bg-surface.border,
+main :where(section, article, div, aside, form).bg-surface-elevated.border,
+[role="dialog"] .bg-surface.border,
+[role="dialog"].bg-surface,
+[role="dialog"].bg-surface-elevated {
+  position: relative;
+  background-color: var(--lg-surface-fill);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  border-color: var(--lg-border-color);
+  box-shadow:
+    inset 0 1px 0 var(--lg-bevel-top),
+    inset 0 -1px 0 var(--lg-bevel-bottom),
+    0 0 0 0.5px var(--lg-border-hairline),
+    var(--lg-shadow);
+  isolation: isolate;
+}
+
+.liquid-glass-strong,
+[role="dialog"].bg-surface,
+[role="dialog"].bg-surface-elevated {
+  background-color: var(--lg-surface-fill-strong);
+}
+
+/* Pointer-tracking radial specular caustic highlight */
+.liquid-glass::before,
+.aq-glass-surface::before,
+main :where(section, article, div, aside, form).bg-surface.border::before,
+main :where(section, article, div, aside, form).bg-surface-elevated.border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--g-opacity, var(--glass-opacity, 0));
+  background: radial-gradient(
+    280px circle at var(--gx, var(--glass-x, 50%)) var(--gy, var(--glass-y, 50%)),
+    var(--lg-specular) 0%,
+    var(--lg-specular-tint) 36%,
+    transparent 72%
+  );
+  transition: opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Crisp 1px directional prismatic rim border illuminated nearest the cursor */
+.liquid-glass::after,
+.aq-glass-surface::after,
+main :where(section, article, div, aside, form).bg-surface.border::after,
+main :where(section, article, div, aside, form).bg-surface-elevated.border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--g-opacity, var(--glass-opacity, 0));
+  background: radial-gradient(
+    220px circle at var(--gx, var(--glass-x, 50%)) var(--gy, var(--glass-y, 50%)),
+    var(--lg-prism-a) 0%,
+    var(--lg-prism-b) 38%,
+    var(--lg-prism-c) 62%,
+    transparent 80%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Keep children crisp above the ::before caustic layer */
+.liquid-glass > *,
+.aq-glass-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle calibrated 3D micro-tilt (capped at +/-2.5deg via JS; opt-in on non-form cards) */
+.liquid-glass-tilt {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Tactile liquid-compression press response */
+.liquid-glass-interactive {
+  overflow: hidden;
+  transition:
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.liquid-glass-interactive:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Radial click ripple driven by CSS custom properties (--ripple-x, --ripple-y) */
+@keyframes aq-glass-ripple {
+  0% {
+    background-size: 0% 0%;
+    opacity: 0.75;
+  }
+  100% {
+    background-size: 260% 260%;
+    opacity: 0;
+  }
+}
+
+.liquid-glass-rippling {
+  background-image: radial-gradient(
+    circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+    var(--lg-ripple) 0%,
+    transparent 60%
+  );
+  background-repeat: no-repeat;
+}
+
+/* Subtle optical lens rim option (uses hidden SVG filter #liquid-glass-edge where supported) */
+.liquid-glass-lens-rim {
+  filter: url(#liquid-glass-edge);
+}
+
+/* Solid translucent HUD scrim inside 3D Three.js containers (smooth on software WebGL) */
+.hud-glass-pill {
+  background-color: var(--lg-surface-fill-strong);
+  border: 1px solid var(--lg-border-color);
+  box-shadow:
+    inset 0 1px 0 var(--lg-bevel-top),
+    0 10px 26px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* Table headers & inputs stay crisp and legible above glass */
+main table thead {
+  background-color: var(--lg-surface-fill-strong);
+}
+
+/* Exclude solid opt-out surfaces and SVG/3D wrappers */
+[data-solid="true"],
+[data-solid="true"]::before,
+[data-solid="true"]::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-solid="true"]::before,
+[data-solid="true"]::after {
+  display: none !important;
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .aq-glass-surface,
+  main :where(section, article, div, aside, form).bg-surface.border,
+  main :where(section, article, div, aside, form).bg-surface-elevated.border {
+    background-color: var(--surface);
+    border-color: var(--hairline);
+  }
+}
+
+/* Disable pointer specular sheen on coarse touch pointers */
+@media (pointer: coarse) {
+  .liquid-glass::before,
+  .liquid-glass::after,
+  .aq-glass-surface::before,
+  .aq-glass-surface::after,
+  main :where(section, article, div, aside, form).bg-surface.border::before,
+  main :where(section, article, div, aside, form).bg-surface.border::after {
+    display: none;
+  }
+  .liquid-glass-tilt {
+    transform: none;
+  }
+}
+
+/* Accessibility: Reduced transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .aq-glass-surface,
+  main :where(section, article, div, aside, form).bg-surface.border,
+  main :where(section, article, div, aside, form).bg-surface-elevated.border {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--hairline);
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.14);
+  }
+  .liquid-glass::before,
+  .liquid-glass::after,
+  .aq-glass-surface::before,
+  .aq-glass-surface::after,
+  main :where(section, article, div, aside, form).bg-surface.border::before,
+  main :where(section, article, div, aside, form).bg-surface.border::after {
+    display: none;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-tilt {
+    transform: none !important;
+    transition: none;
+  }
+  .liquid-glass-interactive:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Print safety: crisp opaque white paper */
+@media print {
+  .liquid-glass,
+  .aq-glass-surface,
+  main :where(section, article, div, aside, form).bg-surface.border,
+  main :where(section, article, div, aside, form).bg-surface-elevated.border {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #d2d2d7 !important;
+  }
+  .liquid-glass::before,
+  .liquid-glass::after,
+  .aq-glass-surface::before,
+  .aq-glass-surface::after,
+  main :where(section, article, div, aside, form).bg-surface.border::before,
+  main :where(section, article, div, aside, form).bg-surface.border::after {
+    display: none !important;
+  }
+}

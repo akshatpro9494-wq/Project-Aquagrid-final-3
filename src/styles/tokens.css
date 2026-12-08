@@ -1,0 +1,387 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@import "./liquid-glass.css";
+
+:root {
+  --bg: #f6f9fe;
+  --surface: #f5f5f7;
+  --surface-elevated: #ffffff;
+  --text: #1d1d1f;
+  --text-secondary: #52525b;
+  --accent: #0071e3;
+  --accent-hover: #005ec0;
+  --hairline: rgba(15, 23, 42, 0.12);
+  --hairline-subtle: rgba(15, 23, 42, 0.06);
+
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-fill-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-outer-ring: rgba(15, 23, 42, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
+  --glass-sheen: rgba(255, 255, 255, 0.68);
+  --glass-rim: rgba(255, 255, 255, 0.98);
+  --glass-rim-accent: rgba(0, 113, 227, 0.34);
+  --glass-refraction: rgba(0, 113, 227, 0.14);
+  --glass-shadow: 0 18px 42px -18px rgba(10, 35, 70, 0.16), 0 4px 12px -4px rgba(10, 35, 70, 0.06);
+  --blur-strength: 28px;
+
+  --skeleton-base: rgba(0, 0, 0, 0.06);
+  --skeleton-highlight: rgba(255, 255, 255, 0.65);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  --spring-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* WCAG AA >= 4.5:1 paired foreground/background status tokens */
+  --status-reported: #c00013;
+  --status-reported-bg: rgba(255, 59, 48, 0.12);
+  --status-unconfirmed: #944200;
+  --status-unconfirmed-bg: rgba(255, 149, 0, 0.14);
+  --status-restored: #146c2e;
+  --status-restored-bg: rgba(52, 199, 89, 0.13);
+  --status-no-report: #4a4a4f;
+  --status-no-report-bg: rgba(142, 142, 147, 0.14);
+  --status-simulated: #743399;
+  --status-simulated-bg: rgba(175, 82, 222, 0.12);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #1d1d1f;
+  --surface-elevated: #242426;
+  --text: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --accent: #2997ff;
+  --accent-hover: #4ca9ff;
+  --hairline: rgba(255, 255, 255, 0.16);
+  --hairline-subtle: rgba(255, 255, 255, 0.08);
+
+  --glass-fill: rgba(29, 29, 31, 0.78);
+  --glass-fill-strong: rgba(29, 29, 31, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.19);
+  --glass-outer-ring: rgba(255, 255, 255, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-sheen: rgba(255, 255, 255, 0.15);
+  --glass-rim: rgba(210, 232, 255, 0.52);
+  --glass-rim-accent: rgba(41, 151, 255, 0.42);
+  --glass-refraction: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.72), 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+
+  --skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-highlight: rgba(255, 255, 255, 0.14);
+
+  --status-reported: #ff7b74;
+  --status-reported-bg: rgba(255, 69, 58, 0.2);
+  --status-unconfirmed: #ffba4d;
+  --status-unconfirmed-bg: rgba(255, 159, 10, 0.2);
+  --status-restored: #5ae071;
+  --status-restored-bg: rgba(48, 209, 88, 0.2);
+  --status-no-report: #c7c7cc;
+  --status-no-report-bg: rgba(152, 152, 157, 0.2);
+  --status-simulated: #df9eff;
+  --status-simulated-bg: rgba(191, 90, 242, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --bg: #000000;
+    --surface: #1d1d1f;
+    --surface-elevated: #242426;
+    --text: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --accent: #2997ff;
+    --accent-hover: #4ca9ff;
+    --hairline: rgba(255, 255, 255, 0.16);
+    --hairline-subtle: rgba(255, 255, 255, 0.08);
+
+    --glass-fill: rgba(29, 29, 31, 0.78);
+    --glass-fill-strong: rgba(29, 29, 31, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.19);
+    --glass-outer-ring: rgba(255, 255, 255, 0.07);
+    --glass-highlight: rgba(255, 255, 255, 0.16);
+    --glass-sheen: rgba(255, 255, 255, 0.15);
+    --glass-rim: rgba(210, 232, 255, 0.52);
+    --glass-rim-accent: rgba(41, 151, 255, 0.42);
+    --glass-refraction: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.72), 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+
+    --skeleton-base: rgba(255, 255, 255, 0.08);
+    --skeleton-highlight: rgba(255, 255, 255, 0.14);
+
+    --status-reported: #ff7b74;
+    --status-reported-bg: rgba(255, 69, 58, 0.2);
+    --status-unconfirmed: #ffba4d;
+    --status-unconfirmed-bg: rgba(255, 159, 10, 0.2);
+    --status-restored: #5ae071;
+    --status-restored-bg: rgba(48, 209, 88, 0.2);
+    --status-no-report: #c7c7cc;
+    --status-no-report-bg: rgba(152, 152, 157, 0.2);
+    --status-simulated: #df9eff;
+    --status-simulated-bg: rgba(191, 90, 242, 0.2);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-hairline: var(--hairline);
+  --color-hairline-subtle: var(--hairline-subtle);
+
+  --color-glass-fill: var(--glass-fill);
+  --color-glass-fill-strong: var(--glass-fill-strong);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+
+  --color-status-reported: var(--status-reported);
+  --color-status-reported-bg: var(--status-reported-bg);
+  --color-status-unconfirmed: var(--status-unconfirmed);
+  --color-status-unconfirmed-bg: var(--status-unconfirmed-bg);
+  --color-status-restored: var(--status-restored);
+  --color-status-restored-bg: var(--status-restored-bg);
+  --color-status-no-report: var(--status-no-report);
+  --color-status-no-report-bg: var(--status-no-report-bg);
+  --color-status-simulated: var(--status-simulated);
+  --color-status-simulated-bg: var(--status-simulated-bg);
+
+  --font-sans: var(--font-sans);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Global accessible focus-visible indicator using --accent */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden skip-to-content link, elevated when focused */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+  transform: translateY(-160%);
+  transition: transform var(--duration-fast) var(--spring-snappy);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+/* Active Liquid Glass engine rules live in src/styles/liquid-glass.css (imported above). */
+
+/* Zero-CLS GPU-composited skeleton shimmer */
+@keyframes aq-skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.aq-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.aq-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 50%,
+    transparent 100%
+  );
+  animation: aq-skeleton-sweep 1.5s var(--spring-gentle) infinite;
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass::before,
+  .liquid-glass::after {
+    opacity: 0 !important;
+    transition: none;
+  }
+
+  .liquid-glass-interactive {
+    transition: background-color 0ms, border-color 0ms;
+    will-change: auto;
+  }
+
+  .liquid-glass-interactive:active:not(:disabled) {
+    transform: none;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+
+  .aq-skeleton::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Crisp MapLibre attribution adaptation */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background-color: var(--glass-fill-strong) !important;
+  color: var(--text-secondary) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 8px 0 0 0;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text) !important;
+}
+
+/* Range input clean native accent */
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* Print stylesheet — crisp single-page Offline Emergency Card output */
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+
+  :root,
+  html,
+  body,
+  html.dark,
+  html.dark body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-elevated: #ffffff;
+    --text: #111111;
+    --text-secondary: #424245;
+    --hairline: #d2d2d7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .skip-link,
+  aside,
+  nav {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+  }
+
+  body:has(.emergency-print-sheet) * {
+    visibility: hidden;
+  }
+
+  body:has(.emergency-print-sheet) .emergency-print-backdrop,
+  body:has(.emergency-print-sheet) .emergency-print-sheet,
+  body:has(.emergency-print-sheet) .emergency-print-sheet * {
+    visibility: visible !important;
+  }
+
+  .emergency-print-backdrop {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+
+  .emergency-print-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #c7c7cc !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .emergency-print-sheet [class*="overflow-y-auto"],
+  .emergency-print-sheet [class*="max-h-"] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .emergency-print-sheet input,
+  .emergency-print-sheet textarea,
+  .emergency-print-sheet select {
+    border: 1px solid #d2d2d7 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+

@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "CitizenReport": {
+      "title": "CitizenReport",
+      "description": "Public, user-entered water disruption report submitted by an authenticated citizen. Contains no email or phone PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique deterministic report identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the author.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Optional public display label for the report author (never an email).",
+          "maxLength": 100
+        },
+        "zoneId": {
+          "type": "string",
+          "description": "Referenced Jabalpur zone identifier.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["no_supply", "low_pressure", "pipeline_leak", "tanker_needed"],
+          "description": "Disruption issue category."
+        },
+        "severity": {
+          "type": "number",
+          "enum": [1, 2, 3],
+          "description": "Reported severity level (1 = low, 2 = moderate, 3 = high)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Short user-entered observation note.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 creation timestamp.",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "provenance": {
+          "type": "string",
+          "enum": ["USER_ENTERED"],
+          "description": "Strict provenance tag for user-submitted civic records."
+        }
+      },
+      "required": ["id", "uid", "zoneId", "category", "severity", "note", "createdAt", "provenance"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private per-user preferences and personal Emergency Water Card contact notes.",
+      "type": "object",
+      "properties": {
+        "pinnedZoneId": {
+          "type": "string",
+          "description": "Pinned Jabalpur locality zone ID (or null when unpinned).",
+          "maxLength": 80
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Preferred UI color theme."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi"],
+          "description": "Preferred UI language."
+        },
+        "emergencyContacts": {
+          "type": "object",
+          "description": "Private user-entered ward/family contact notes for the offline emergency card."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update ISO timestamp.",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": ["updatedAt"]
+    },
+    "WaterDiaryEntry": {
+      "title": "WaterDiaryEntry",
+      "description": "Private household daily tap arrival and duration log.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date YYYY-MM-DD."
+        },
+        "zoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "supplyReceived": {
+          "type": "boolean"
+        },
+        "arrivalTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "pressure": {
+          "type": "string",
+          "enum": ["none", "low", "normal"]
+        },
+        "visualNote": {
+          "type": "string",
+          "enum": ["not_checked", "clear", "slightly_cloudy", "muddy"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "provenance": {
+          "type": "string",
+          "enum": ["USER_ENTERED"]
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "date",
+        "zoneId",
+        "supplyReceived",
+        "arrivalTime",
+        "durationMinutes",
+        "pressure",
+        "visualNote",
+        "note",
+        "createdAt",
+        "provenance"
+      ]
+    },
+    "SavedScenario": {
+      "title": "SavedScenario",
+      "description": "Saved Admin What-If outage simulation or tanker allocation configuration.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["simulator", "allocation"]
+        },
+        "scenario": {
+          "type": "object"
+        },
+        "allocationParams": {
+          "type": "object"
+        },
+        "repairHoursOverride": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "provenance": {
+          "type": "string",
+          "enum": ["USER_ENTERED", "MODEL_OUTPUT"]
+        }
+      },
+      "required": ["id", "uid", "name", "kind", "scenario", "createdAt", "updatedAt", "provenance"]
+    }
+  },
+  "firestore": {
+    "/citizen_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CitizenReport" },
+      "description": "Shared cross-device citizen disruption reports (public read, owner-authenticated create/delete, strict USER_ENTERED provenance)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences and personal Emergency Water Card contacts."
+    },
+    "/users/{userId}/water_diary/{entryId}": {
+      "schema": { "$ref": "#/entities/WaterDiaryEntry" },
+      "description": "Private user daily household water supply diary logs."
+    },
+    "/users/{userId}/saved_scenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/SavedScenario" },
+      "description": "Private saved Admin What-If outage and tanker allocation scenarios."
+    }
+  }
+}

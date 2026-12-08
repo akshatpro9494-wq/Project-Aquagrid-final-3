@@ -1,0 +1,30 @@
+[
+  {
+    "id": "tanker-01",
+    "capacityL": 10000,
+    "depotLat": null,
+    "depotLng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "tanker-02",
+    "capacityL": 10000,
+    "depotLat": null,
+    "depotLng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "tanker-03",
+    "capacityL": 6000,
+    "depotLat": null,
+    "depotLng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "tanker-04",
+    "capacityL": 6000,
+    "depotLat": null,
+    "depotLng": null,
+    "provenance": "SYNTHETIC"
+  }
+]

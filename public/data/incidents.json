@@ -1,0 +1,199 @@
+[
+  {
+    "id": "inc-ramnagra-valve-2026-09-25",
+    "title": {
+      "en": "Ramnagra 1200 mm Rising Main Valve Repair",
+      "hi": "रमनगरा 1200 मिमी राइजिंग मेन वाल्व मरम्मत"
+    },
+    "summary": {
+      "en": "Repair of a 1200 mm butterfly valve on the Ramnagra rising main was announced on 25 Sep 2026, suspending supply from the evening of 26 Sep until the morning of 27 Sep.",
+      "hi": "रमनगरा राइजिंग मेन पर 1200 मिमी बटरफ्लाई वाल्व की मरम्मत के लिए 26 सितंबर की शाम से 27 सितंबर की सुबह तक जल आपूर्ति बाधित रहने की सूचना 25 सितंबर को जारी की गई।"
+    },
+    "cause": "valve_repair",
+    "affectedPlantIds": ["ramnagra"],
+    "affectedTankIds": [
+      "birla-dharamshala",
+      "medical",
+      "tripuri",
+      "gulaua",
+      "wright-town",
+      "rameshwaram",
+      "manmohan-nagar",
+      "lakshmipur",
+      "kotwali",
+      "motinala",
+      "anand-nagar",
+      "lema-garden",
+      "sarvodaya-nagar",
+      "mother-teresa",
+      "bedi-nagar",
+      "milk-scheme",
+      "kilkari-garden",
+      "new-shobhapur",
+      "rajiv-nagar"
+    ],
+    "startedAt": "2026-09-26T18:00:00+05:30",
+    "lastReportedAt": "2026-09-25T12:00:00+05:30",
+    "expectedRestoreAt": "2026-09-27T09:00:00+05:30",
+    "restoredAt": null,
+    "sources": [
+      {
+        "name": "Nai Dunia",
+        "url": "https://orgndwww217nxt.naidunia.com/madhya-pradesh/jabalpur-water-supply-in-jabalpur-suspended-from-the-evening-of-september-26-until-the-following-morning-8465973",
+        "publishedAt": "2026-09-25T00:00:00+05:30"
+      }
+    ],
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "inc-ramnagra-second-leak-2026-09-27",
+    "title": {
+      "en": "Second Leak During Ramnagra Testing",
+      "hi": "रमनगरा परीक्षण के दौरान दूसरा रिसाव"
+    },
+    "summary": {
+      "en": "A second leak was detected during line testing on 27 Sep 2026, leaving 19 Ramnagra-supplied overhead tanks empty.",
+      "hi": "27 सितंबर 2026 को लाइन परीक्षण के दौरान एक और रिसाव मिला, जिससे रमनगरा से जुड़ी 19 टंकियां खाली रहीं।"
+    },
+    "cause": "pipeline_leak",
+    "affectedPlantIds": ["ramnagra"],
+    "affectedTankIds": [
+      "birla-dharamshala",
+      "medical",
+      "tripuri",
+      "gulaua",
+      "wright-town",
+      "rameshwaram",
+      "manmohan-nagar",
+      "lakshmipur",
+      "kotwali",
+      "motinala",
+      "anand-nagar",
+      "lema-garden",
+      "sarvodaya-nagar",
+      "mother-teresa",
+      "bedi-nagar",
+      "milk-scheme",
+      "kilkari-garden",
+      "new-shobhapur",
+      "rajiv-nagar"
+    ],
+    "startedAt": "2026-09-27T09:00:00+05:30",
+    "lastReportedAt": "2026-09-27T18:00:00+05:30",
+    "expectedRestoreAt": null,
+    "restoredAt": null,
+    "sources": [
+      {
+        "name": "Nai Dunia",
+        "url": "https://www.naidunia.com/madhya-pradesh/jabalpur-half-of-jabalpur-has-been-starved-of-water-for-two-days-19-water-tanks-are-empty-8466348",
+        "publishedAt": "2026-09-27T00:00:00+05:30"
+      }
+    ],
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "inc-khajri-khiria-excavation-2026-09-30",
+    "title": {
+      "en": "Ramnagra Main Damaged Near Khajri-Khiria Bypass",
+      "hi": "खजरी-खिरिया बाईपास के पास रमनगरा मुख्य लाइन क्षतिग्रस्त"
+    },
+    "summary": {
+      "en": "Road excavation near the Khajri-Khiria bypass damaged the main pipeline from Ramnagra on 30 Sep 2026, affecting six tanks.",
+      "hi": "30 सितंबर 2026 को खजरी-खिरिया बाईपास के पास सड़क खुदाई से रमनगरा की मुख्य पाइपलाइन क्षतिग्रस्त हो गई, जिससे छह टंकियां प्रभावित हुईं।"
+    },
+    "cause": "excavation_damage",
+    "affectedPlantIds": ["ramnagra"],
+    "affectedTankIds": [
+      "kungwa",
+      "khairi",
+      "suhagi",
+      "amkhera",
+      "shivnagar",
+      "kilkari-garden"
+    ],
+    "startedAt": "2026-09-30T10:00:00+05:30",
+    "lastReportedAt": "2026-09-30T18:00:00+05:30",
+    "expectedRestoreAt": null,
+    "restoredAt": null,
+    "sources": [
+      {
+        "name": "Khabar Digital",
+        "url": "https://khabardigital.com/madhya-pradesh/jabalpur-water-supply-pipeline-damaged-during-road-excavation/",
+        "publishedAt": "2026-09-30T00:00:00+05:30"
+      }
+    ],
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "inc-ramnagra-power-2026-10-01",
+    "title": {
+      "en": "Ramnagra Plant Power Shutdown",
+      "hi": "रमनगरा संयंत्र में बिजली बंद"
+    },
+    "summary": {
+      "en": "A power shutdown at the Ramnagra treatment plant on the evening of 1 Oct 2026 disrupted city supply, with restoration expected the next morning.",
+      "hi": "1 अक्टूबर 2026 की शाम रमनगरा संयंत्र में बिजली बंद रहने से जल आपूर्ति बाधित रही; अगली सुबह बहाली की उम्मीद थी।"
+    },
+    "cause": "power_shutdown",
+    "affectedPlantIds": ["ramnagra"],
+    "affectedTankIds": [
+      "birla-dharamshala",
+      "medical",
+      "tripuri",
+      "gulaua",
+      "wright-town",
+      "rameshwaram",
+      "manmohan-nagar",
+      "lakshmipur",
+      "kotwali",
+      "motinala",
+      "anand-nagar",
+      "lema-garden",
+      "sarvodaya-nagar",
+      "mother-teresa",
+      "bedi-nagar",
+      "milk-scheme",
+      "kilkari-garden",
+      "new-shobhapur",
+      "rajiv-nagar"
+    ],
+    "startedAt": "2026-10-01T18:00:00+05:30",
+    "lastReportedAt": "2026-10-02T09:00:00+05:30",
+    "expectedRestoreAt": "2026-10-02T09:00:00+05:30",
+    "restoredAt": null,
+    "sources": [
+      {
+        "name": "The Hitavada",
+        "url": "https://www.thehitavada.com/Encyc/2026/10/2/disrupted-water-supply-affects-thousands-of-residents-in-city.html",
+        "publishedAt": "2026-10-02T00:00:00+05:30"
+      }
+    ],
+    "provenance": "VERIFIED_PUBLIC"
+  },
+  {
+    "id": "inc-sadar-chaupati-2026-12-06",
+    "title": {
+      "en": "Sadar Chaupati Main Damaged by Drilling",
+      "hi": "सदर चौपाटी के पास ड्रिलिंग से मुख्य पाइपलाइन क्षतिग्रस्त"
+    },
+    "summary": {
+      "en": "Drilling damaged a main pipeline near Chaupati in Sadar on 6 Dec 2026. The Cantonment Board expected normal supply from 7 Dec morning, but restoration remains unconfirmed.",
+      "hi": "6 दिसंबर 2026 को सदर में चौपाटी के पास ड्रिलिंग से मुख्य पाइपलाइन क्षतिग्रस्त हुई। छावनी परिषद ने 7 दिसंबर की सुबह सामान्य आपूर्ति की उम्मीद जताई थी, पर बहाली की पुष्टि नहीं हुई है।"
+    },
+    "cause": "drilling_damage",
+    "affectedPlantIds": [],
+    "affectedTankIds": ["chaupati"],
+    "startedAt": "2026-12-06T12:00:00+05:30",
+    "lastReportedAt": "2026-12-07T20:02:00+05:30",
+    "expectedRestoreAt": "2026-12-07T09:00:00+05:30",
+    "restoredAt": null,
+    "sources": [
+      {
+        "name": "Palpal India",
+        "url": "https://www.palpalindia.com/2026/12/07/jabalpur-sadar-water-supply-disrupted-pipeline-leakage.html",
+        "publishedAt": "2026-12-07T20:02:00+05:30"
+      }
+    ],
+    "provenance": "VERIFIED_PUBLIC"
+  }
+]

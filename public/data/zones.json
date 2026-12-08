@@ -1,0 +1,366 @@
+[
+  {
+    "id": "zone-birla-dharamshala",
+    "name": {
+      "en": "Birla Dharamshala Zone",
+      "hi": "बिड़ला धर्मशाला क्षेत्र"
+    },
+    "tankId": "birla-dharamshala",
+    "estimatedPopulation": 16000,
+    "vulnerability": 1.2,
+    "essentialService": 1.3,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-medical",
+    "name": {
+      "en": "Medical Zone",
+      "hi": "मेडिकल क्षेत्र"
+    },
+    "tankId": "medical",
+    "estimatedPopulation": 24000,
+    "vulnerability": 1.5,
+    "essentialService": 2,
+    "lat": 23.150176,
+    "lng": 79.881305,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-tripuri",
+    "name": {
+      "en": "Tripuri Zone",
+      "hi": "त्रिपुरी क्षेत्र"
+    },
+    "tankId": "tripuri",
+    "estimatedPopulation": 18000,
+    "vulnerability": 1.2,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-gulaua",
+    "name": {
+      "en": "Gulaua Zone",
+      "hi": "गुलौआ क्षेत्र"
+    },
+    "tankId": "gulaua",
+    "estimatedPopulation": 19500,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-wright-town",
+    "name": {
+      "en": "Wright Town Zone",
+      "hi": "राइट टाउन क्षेत्र"
+    },
+    "tankId": "wright-town",
+    "estimatedPopulation": 26000,
+    "vulnerability": 1.1,
+    "essentialService": 1.6,
+    "lat": 23.163649,
+    "lng": 79.925051,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-rameshwaram",
+    "name": {
+      "en": "Rameshwaram Zone",
+      "hi": "रामेश्वरम क्षेत्र"
+    },
+    "tankId": "rameshwaram",
+    "estimatedPopulation": 15000,
+    "vulnerability": 1.2,
+    "essentialService": 1.1,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-manmohan-nagar",
+    "name": {
+      "en": "Manmohan Nagar Zone",
+      "hi": "मनमोहन नगर क्षेत्र"
+    },
+    "tankId": "manmohan-nagar",
+    "estimatedPopulation": 17500,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-lakshmipur",
+    "name": {
+      "en": "Lakshmipur Zone",
+      "hi": "लक्ष्मीपुर क्षेत्र"
+    },
+    "tankId": "lakshmipur",
+    "estimatedPopulation": 16500,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-kotwali",
+    "name": {
+      "en": "Kotwali Zone",
+      "hi": "कोतवाली क्षेत्र"
+    },
+    "tankId": "kotwali",
+    "estimatedPopulation": 22000,
+    "vulnerability": 1.4,
+    "essentialService": 1.5,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-motinala",
+    "name": {
+      "en": "Motinala Zone",
+      "hi": "मोतीनाला क्षेत्र"
+    },
+    "tankId": "motinala",
+    "estimatedPopulation": 18500,
+    "vulnerability": 1.4,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-anand-nagar",
+    "name": {
+      "en": "Anand Nagar Zone",
+      "hi": "आनंद नगर क्षेत्र"
+    },
+    "tankId": "anand-nagar",
+    "estimatedPopulation": 20000,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": 23.183217,
+    "lng": 79.920595,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-lema-garden",
+    "name": {
+      "en": "Lema Garden Zone",
+      "hi": "लेमा गार्डन क्षेत्र"
+    },
+    "tankId": "lema-garden",
+    "estimatedPopulation": 14000,
+    "vulnerability": 1.3,
+    "essentialService": 1.1,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-sarvodaya-nagar",
+    "name": {
+      "en": "Sarvodaya Nagar Zone",
+      "hi": "सर्वोदय नगर क्षेत्र"
+    },
+    "tankId": "sarvodaya-nagar",
+    "estimatedPopulation": 17000,
+    "vulnerability": 1.2,
+    "essentialService": 1.1,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-mother-teresa",
+    "name": {
+      "en": "Mother Teresa Zone",
+      "hi": "मदर टेरेसा क्षेत्र"
+    },
+    "tankId": "mother-teresa",
+    "estimatedPopulation": 15500,
+    "vulnerability": 1.3,
+    "essentialService": 1.3,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-bedi-nagar",
+    "name": {
+      "en": "Bedi Nagar Zone",
+      "hi": "बेदी नगर क्षेत्र"
+    },
+    "tankId": "bedi-nagar",
+    "estimatedPopulation": 16500,
+    "vulnerability": 1.2,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-milk-scheme",
+    "name": {
+      "en": "Milk Scheme Zone",
+      "hi": "मिल्क स्कीम क्षेत्र"
+    },
+    "tankId": "milk-scheme",
+    "estimatedPopulation": 15000,
+    "vulnerability": 1.2,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-kilkari-garden",
+    "name": {
+      "en": "Kilkari Garden Zone",
+      "hi": "किलकारी गार्डन क्षेत्र"
+    },
+    "tankId": "kilkari-garden",
+    "estimatedPopulation": 17500,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-new-shobhapur",
+    "name": {
+      "en": "New Shobhapur Zone",
+      "hi": "न्यू शोभापुर क्षेत्र"
+    },
+    "tankId": "new-shobhapur",
+    "estimatedPopulation": 19000,
+    "vulnerability": 1.4,
+    "essentialService": 1.2,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-rajiv-nagar",
+    "name": {
+      "en": "Rajiv Nagar Zone",
+      "hi": "राजीव नगर क्षेत्र"
+    },
+    "tankId": "rajiv-nagar",
+    "estimatedPopulation": 18000,
+    "vulnerability": 1.3,
+    "essentialService": 1.1,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-kungwa",
+    "name": {
+      "en": "Kungwa Zone",
+      "hi": "कुंगवा क्षेत्र"
+    },
+    "tankId": "kungwa",
+    "estimatedPopulation": 12000,
+    "vulnerability": 1.4,
+    "essentialService": 1.1,
+    "lat": null,
+    "lng": null,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-khairi",
+    "name": {
+      "en": "Khairi Zone",
+      "hi": "खैरी क्षेत्र"
+    },
+    "tankId": "khairi",
+    "estimatedPopulation": 13500,
+    "vulnerability": 1.4,
+    "essentialService": 1.1,
+    "lat": 23.144593,
+    "lng": 79.775305,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-suhagi",
+    "name": {
+      "en": "Suhagi Zone",
+      "hi": "सुहागी क्षेत्र"
+    },
+    "tankId": "suhagi",
+    "estimatedPopulation": 21000,
+    "vulnerability": 1.3,
+    "essentialService": 1.3,
+    "lat": 23.221817,
+    "lng": 79.958828,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-amkhera",
+    "name": {
+      "en": "Amkhera Zone",
+      "hi": "अमखेरा क्षेत्र"
+    },
+    "tankId": "amkhera",
+    "estimatedPopulation": 18000,
+    "vulnerability": 1.3,
+    "essentialService": 1.2,
+    "lat": 23.255966,
+    "lng": 79.598695,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-shivnagar",
+    "name": {
+      "en": "Shivnagar Zone",
+      "hi": "शिवनगर क्षेत्र"
+    },
+    "tankId": "shivnagar",
+    "estimatedPopulation": 16000,
+    "vulnerability": 1.2,
+    "essentialService": 1.2,
+    "lat": 23.148505,
+    "lng": 79.903958,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-chaupati",
+    "name": {
+      "en": "Chaupati (Sadar) Zone",
+      "hi": "चौपाटी (सदर) क्षेत्र"
+    },
+    "tankId": "chaupati",
+    "estimatedPopulation": 14500,
+    "vulnerability": 1.2,
+    "essentialService": 1.4,
+    "lat": 23.166778,
+    "lng": 79.934849,
+    "provenance": "SYNTHETIC"
+  },
+  {
+    "id": "zone-katanga",
+    "name": {
+      "en": "Katanga (Sadar) Zone",
+      "hi": "कटंगा (सदर) क्षेत्र"
+    },
+    "tankId": "katanga",
+    "estimatedPopulation": 16000,
+    "vulnerability": 1.1,
+    "essentialService": 1.3,
+    "lat": 23.147043,
+    "lng": 79.93679,
+    "provenance": "SYNTHETIC"
+  }
+]

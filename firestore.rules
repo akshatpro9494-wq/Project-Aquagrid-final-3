@@ -1,0 +1,177 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // Helper Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidIso(ts) {
+      return ts is string && ts.size() >= 10 && ts.size() <= 40;
+    }
+
+    // =========================================================================
+    // Validation Blueprints (synchronized with firebase-blueprint.json)
+    // =========================================================================
+    function isValidCitizenReport(data, reportId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'zoneId', 'category', 'severity', 'note', 'createdAt', 'provenance'
+        ])
+        && data.keys().hasOnly([
+          'id', 'uid', 'authorName', 'zoneId', 'category', 'severity', 'note', 'createdAt', 'provenance'
+        ])
+        && data.id == reportId
+        && isValidId(data.id)
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 100))
+        && data.zoneId is string
+        && data.zoneId.size() >= 1
+        && data.zoneId.size() <= 80
+        && data.category in ['no_supply', 'low_pressure', 'pipeline_leak', 'tanker_needed']
+        && data.severity in [1, 2, 3]
+        && data.note is string
+        && data.note.size() <= 500
+        && isValidIso(data.createdAt)
+        && data.provenance == 'USER_ENTERED';
+    }
+
+    function isValidEmergencyContacts(contacts) {
+      return contacts is map
+        && contacts.keys().hasAll(['wardOffice', 'familyContact', 'notes', 'provenance'])
+        && contacts.keys().hasOnly(['wardOffice', 'familyContact', 'notes', 'provenance'])
+        && contacts.wardOffice is string && contacts.wardOffice.size() <= 140
+        && contacts.familyContact is string && contacts.familyContact.size() <= 140
+        && contacts.notes is string && contacts.notes.size() <= 300
+        && contacts.provenance == 'USER_ENTERED';
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['updatedAt'])
+        && data.keys().hasOnly([
+          'pinnedZoneId', 'theme', 'language', 'emergencyContacts', 'updatedAt'
+        ])
+        && (!('pinnedZoneId' in data) || data.pinnedZoneId == null || (data.pinnedZoneId is string && data.pinnedZoneId.size() <= 80))
+        && (!('theme' in data) || data.theme in ['light', 'dark', 'system'])
+        && (!('language' in data) || data.language in ['en', 'hi'])
+        && (!('emergencyContacts' in data) || isValidEmergencyContacts(data.emergencyContacts))
+        && isValidIso(data.updatedAt);
+    }
+
+    function isValidWaterDiaryEntry(data, entryId, userId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'date', 'zoneId', 'supplyReceived', 'arrivalTime',
+          'durationMinutes', 'pressure', 'visualNote', 'note', 'createdAt', 'provenance'
+        ])
+        && data.keys().hasOnly([
+          'id', 'uid', 'date', 'zoneId', 'supplyReceived', 'arrivalTime',
+          'durationMinutes', 'pressure', 'visualNote', 'note', 'createdAt', 'provenance'
+        ])
+        && data.id == entryId
+        && isValidId(data.id)
+        && data.uid == userId
+        && data.date is string
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.zoneId is string && data.zoneId.size() >= 1 && data.zoneId.size() <= 80
+        && data.supplyReceived is bool
+        && (data.arrivalTime == null || (data.arrivalTime is string && data.arrivalTime.size() <= 10))
+        && data.durationMinutes is number
+        && data.durationMinutes >= 0
+        && data.durationMinutes <= 1440
+        && data.pressure in ['none', 'low', 'normal']
+        && data.visualNote in ['not_checked', 'clear', 'slightly_cloudy', 'muddy']
+        && data.note is string && data.note.size() <= 400
+        && isValidIso(data.createdAt)
+        && data.provenance == 'USER_ENTERED';
+    }
+
+    function isValidSavedScenario(data, scenarioId, userId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'name', 'kind', 'scenario', 'createdAt', 'updatedAt', 'provenance'
+        ])
+        && data.keys().hasOnly([
+          'id', 'uid', 'name', 'kind', 'scenario', 'allocationParams',
+          'repairHoursOverride', 'createdAt', 'updatedAt', 'provenance'
+        ])
+        && data.id == scenarioId
+        && isValidId(data.id)
+        && data.uid == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.kind in ['simulator', 'allocation']
+        && data.scenario is map
+        && (!('allocationParams' in data) || data.allocationParams is map)
+        && (!('repairHoursOverride' in data) || (data.repairHoursOverride is number && data.repairHoursOverride >= 1 && data.repairHoursOverride <= 72))
+        && isValidIso(data.createdAt)
+        && isValidIso(data.updatedAt)
+        && data.provenance in ['USER_ENTERED', 'MODEL_OUTPUT'];
+    }
+
+    // =========================================================================
+    // Public Civic Reports (no email/phone PII)
+    // =========================================================================
+    match /citizen_reports/{reportId} {
+      allow get: if isValidId(reportId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(reportId)
+        && isValidCitizenReport(request.resource.data, reportId);
+      allow update: if false;
+      allow delete: if isSignedIn()
+        && isValidId(reportId)
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // =========================================================================
+    // Private Owner-Only User Document & Subcollections
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create, update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(request.resource.data);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /water_diary/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(entryId)
+          && isValidWaterDiaryEntry(request.resource.data, entryId, userId);
+        allow update: if isOwner(userId)
+          && isValidId(entryId)
+          && resource.data.uid == userId
+          && isValidWaterDiaryEntry(request.resource.data, entryId, userId);
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      match /saved_scenarios/{scenarioId} {
+        allow get: if isOwner(userId) && isValidId(scenarioId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(scenarioId)
+          && isValidSavedScenario(request.resource.data, scenarioId, userId);
+        allow update: if isOwner(userId)
+          && isValidId(scenarioId)
+          && resource.data.uid == userId
+          && isValidSavedScenario(request.resource.data, scenarioId, userId);
+        allow delete: if isOwner(userId) && isValidId(scenarioId);
+      }
+    }
+
+    // Default deny-all gate
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
